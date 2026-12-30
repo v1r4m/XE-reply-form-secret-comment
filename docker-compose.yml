@@ -1,0 +1,27 @@
+# Local reproduction lab. Bound to 127.0.0.1 only. Do not expose it publicly.
+services:
+  xe-1-4-5-5-bodex:
+    build: { context: ./lab, args: { XE_REF: e6e93c40a94e7015e7a8a66e71e4198e617e25e3, BODEX: "1" } }
+    ports: ["127.0.0.1:8211:80"]
+    environment: { INSTALL: "14", DB_NAME: xe1455, DB_ROOT_PASSWORD: lab }
+    depends_on: [db]
+  xe-1-8-34:
+    build: { context: ./lab, args: { XE_REF: 1.8.34 } }
+    ports: ["127.0.0.1:8212:80"]
+    environment: { PUBLIC_URL: "http://127.0.0.1:8212/", INSTALL: "18", DB_NAME: xe1834, DB_ROOT_PASSWORD: lab }
+    depends_on: [db]
+  xe-1-11-6:
+    build: { context: ./lab, args: { XE_REF: 1.11.6 } }
+    ports: ["127.0.0.1:8213:80"]
+    environment: { PUBLIC_URL: "http://127.0.0.1:8213/", INSTALL: "18", DB_NAME: xe1116, DB_ROOT_PASSWORD: lab }
+    depends_on: [db]
+  xe-1-11-7:
+    build: { context: ./lab, args: { XE_REF: 1.11.7 } }
+    ports: ["127.0.0.1:8214:80"]
+    environment: { PUBLIC_URL: "http://127.0.0.1:8214/", INSTALL: "18", DB_NAME: xe1117, DB_ROOT_PASSWORD: lab }
+    depends_on: [db]
+  db:
+    image: mysql:5.5
+    platform: linux/amd64
+    command: ["--character-set-server=utf8", "--collation-server=utf8_general_ci"]
+    environment: { MYSQL_ROOT_PASSWORD: lab }
